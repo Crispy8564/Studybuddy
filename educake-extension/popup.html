@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EduCake Study Assistant</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><div class="mark">E</div><div><h1>EduCake Assistant</h1><p>Understand the question. Learn the method.</p></div></header>
+  <main>
+    <div class="row"><span class="label">QUESTION DETECTED</span><button id="capture" class="quiet">Capture again</button></div>
+    <textarea id="question" placeholder="Open an EduCake question, then press Capture question. You can also paste it here." rows="7"></textarea>
+    <div class="actions"><button id="explain" class="primary">Explain with ChatGPT ↗</button><button id="copy" class="secondary">Copy question</button></div>
+    <p id="status" role="status">Only the question text is captured. Nothing is submitted to EduCake.</p>
+    <div class="note"><strong>Study mode</strong><br>ChatGPT will be asked to show the working, explain the topic and help you form your own answer.</div>
+  </main>
+  <script src="popup.js"></script>
+</body></html>
