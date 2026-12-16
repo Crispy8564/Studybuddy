@@ -4,12 +4,12 @@ async function capture() {
   status.textContent = "Looking for the visible question…";
   try {
     const [tab] = await chrome.tabs.query({active:true,currentWindow:true});
-    if (!tab || !tab.url || !/educake\\.co\\.uk/i.test(tab.url)) {
+    if (!tab || !tab.url || !/educake\.co\.uk/i.test(tab.url)) {
       status.textContent = "Open an EduCake page first, or paste a question into the box.";
       return;
     }
     const results = await chrome.scripting.executeScript({target:{tabId:tab.id},func:() => {
-      const clean = s => (s || "").replace(/\\s+/g," ").trim();
+      const clean = s => (s || "").replace(/\s+/g," ").trim();
       const selectors = ["[class*='question' i]","[id*='question' i]","[class*='quiz' i]","main","[role='main']"];
       let candidates = [];
       for (const sel of selectors) document.querySelectorAll(sel).forEach(el => {
