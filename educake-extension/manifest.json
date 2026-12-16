@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "EduCake Study Assistant",
+  "version": "1.0.0",
+  "description": "Capture EduCake questions and open a guided explanation in ChatGPT.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.educake.co.uk/*",
+    "https://educake.co.uk/*"
+  ],
+  "action": {
+    "default_title": "EduCake Study Assistant",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.educake.co.uk/*",
+        "https://educake.co.uk/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
